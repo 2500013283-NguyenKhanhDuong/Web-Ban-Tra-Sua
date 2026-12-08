@@ -1,158 +1,339 @@
-﻿@model Web_Ban_Tra_Sua.Models.TaiKhoan
-
-@{
-    ViewBag.Title = "Đăng Nhập Quản Trị";
+﻿@{
     Layout = null;
 }
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@ViewBag.Title - Trà Sữa Dương</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng Nhập Quản Trị - Trà Sữa Dương</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
     <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+        }
+
         body {
-            background-color: #fffaf0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 20px;
+            background-color: #fcf7ee;
+            background-image: radial-gradient(rgba(84, 44, 26, 0.065) 1.5px, transparent 1.5px), radial-gradient(circle at 15% 20%, #fff2dc 0%, #fcf7ee 50%, #f6e6cf 100%);
+            background-size: 26px 26px, 100% 100%;
+            overflow-x: hidden;
+            position: relative;
         }
 
+        /* Lớp nền trang trí */
+        .login-bg-decor {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-blob-1 {
+            position: absolute;
+            width: 360px;
+            height: 360px;
+            top: -90px;
+            left: -90px;
+            border-radius: 50%;
+            background: rgba(243, 141, 83, 0.24);
+            filter: blur(55px);
+        }
+
+        .bg-blob-2 {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            bottom: -110px;
+            right: -90px;
+            border-radius: 50%;
+            background: rgba(248, 193, 44, 0.24);
+            filter: blur(60px);
+        }
+
+        .bg-blob-3 {
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            top: 55%;
+            left: 10%;
+            border-radius: 50%;
+            background: rgba(232, 122, 72, 0.12);
+            filter: blur(50px);
+        }
+
+        .floating-icon {
+            position: absolute;
+            color: #542c1a;
+            opacity: 0.075;
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        .icon-1 {
+            top: 15%;
+            left: 14%;
+            font-size: 64px;
+            --rot: -15deg;
+        }
+
+        .icon-2 {
+            bottom: 18%;
+            left: 18%;
+            font-size: 48px;
+            --rot: 20deg;
+            animation-delay: 1.5s;
+        }
+
+        .icon-3 {
+            top: 19%;
+            right: 15%;
+            font-size: 56px;
+            --rot: 18deg;
+            animation-delay: 2.5s;
+        }
+
+        .icon-4 {
+            bottom: 15%;
+            right: 14%;
+            font-size: 68px;
+            --rot: -12deg;
+            animation-delay: 3.5s;
+        }
+
+        .icon-5 {
+            top: 48%;
+            left: 8%;
+            font-size: 38px;
+            --rot: 12deg;
+            animation-delay: 2s;
+        }
+
+        .icon-6 {
+            top: 50%;
+            right: 9%;
+            font-size: 42px;
+            --rot: -18deg;
+            animation-delay: 4s;
+        }
+
+        @@keyframes floatSlow {
+            0%, 100% {
+                transform: translateY(0px) rotate(var(--rot, 0deg));
+            }
+
+            50% {
+                transform: translateY(-14px) rotate(var(--rot, 0deg));
+            }
+        }
+
+        /* Khung thẻ đăng nhập chính */
         .login-card {
-            background: #ffffff;
-            border-radius: 24px;
-            box-shadow: 0 15px 40px rgba(94, 48, 35, 0.12);
-            padding: 40px 35px;
+            position: relative;
+            z-index: 2;
             width: 100%;
-            max-width: 440px;
+            max-width: 430px;
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 36px 32px;
+            box-shadow: 0 12px 36px rgba(84, 44, 26, 0.10);
+            border: 1px solid rgba(230, 213, 195, 0.6);
         }
 
         .brand-icon {
-            font-size: 2.6rem;
-            color: #e76f51;
+            font-size: 34px;
+            color: #e87a48;
+            margin-bottom: 10px;
         }
 
         .login-title {
-            color: #5e3023;
-            font-weight: 900;
-            letter-spacing: 0.5px;
+            color: #542c1a;
+            font-weight: 800;
+            font-size: 23px;
+            letter-spacing: 0.4px;
+            margin-bottom: 4px;
         }
 
-        .sample-box {
-            background-color: #faedcd;
-            border: 1px dashed #d4a373;
-            color: #5e3023;
-            border-radius: 12px;
-            padding: 10px 14px;
-            font-size: 0.9rem;
+        .login-subtitle {
+            color: #7a685c;
+            font-size: 13px;
+            margin-bottom: 18px;
         }
 
-        .input-group-custom {
+        .sample-account-box {
+            background-color: #fdf3dc;
+            border: 1px dashed #d9a04e;
+            border-radius: 10px;
+            padding: 9px 14px;
+            font-size: 13px;
+            color: #542c1a;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-label {
+            color: #542c1a;
+            font-weight: 700;
+            font-size: 13.5px;
+            margin-bottom: 6px;
+        }
+
+        .custom-input-group {
+            display: flex;
+            align-items: center;
             border: 1.5px solid #e6d5c3;
             border-radius: 50px;
             overflow: hidden;
-            transition: 0.25s;
+            background: #fff;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
-            .input-group-custom:focus-within {
-                border-color: #e76f51;
-                box-shadow: 0 0 0 3px rgba(231, 111, 81, 0.15);
+            .custom-input-group:focus-within {
+                border-color: #e87a48;
+                box-shadow: 0 0 0 3px rgba(232, 122, 72, 0.15);
             }
 
-            .input-group-custom .input-group-text {
-                background-color: #fffaf0;
-                border: none;
-                color: #5e3023;
-                padding-left: 18px;
-            }
+        .custom-input-icon {
+            padding: 10px 14px 10px 18px;
+            background-color: #faf3e8;
+            color: #542c1a;
+            font-size: 14px;
+            border-right: 1px solid #efe3d4;
+        }
 
-            .input-group-custom .form-control {
-                border: none;
-                padding: 12px 16px;
-                box-shadow: none;
-            }
-
-        .btn-login {
-            background: linear-gradient(135deg, #e76f51, #f4a261);
+        .custom-input-group input {
             border: none;
-            color: #ffffff;
-            font-weight: 700;
-            border-radius: 50px;
-            padding: 12px;
-            transition: 0.3s;
+            outline: none;
+            width: 100%;
+            padding: 10px 16px;
+            font-size: 14px;
+            color: #3d2114;
+            background: transparent;
         }
 
-            .btn-login:hover {
-                opacity: 0.92;
+            .custom-input-group input::placeholder {
+                color: #9e8e82;
+            }
+
+        .btn-login-submit {
+            width: 100%;
+            border: none;
+            border-radius: 50px;
+            padding: 11px 20px;
+            font-weight: 700;
+            font-size: 14.5px;
+            color: #ffffff;
+            background: linear-gradient(90deg, #e8734a 0%, #f29c50 100%);
+            box-shadow: 0 4px 14px rgba(232, 115, 74, 0.32);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            margin-top: 6px;
+        }
+
+            .btn-login-submit:hover {
                 transform: translateY(-1px);
+                box-shadow: 0 6px 18px rgba(232, 115, 74, 0.42);
                 color: #ffffff;
             }
 
-        .btn-home {
-            border: 1.5px solid #5e3023;
-            color: #5e3023;
-            background: #ffffff;
-            font-weight: 700;
+        .btn-back-home {
+            display: block;
+            width: 100%;
+            text-align: center;
+            text-decoration: none;
             border-radius: 50px;
-            padding: 11px;
-            transition: 0.3s;
+            padding: 10px 20px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #542c1a;
+            background-color: #ffffff;
+            border: 1.5px solid #542c1a;
+            margin-top: 10px;
+            transition: background-color 0.15s ease, color 0.15s ease;
         }
 
-            .btn-home:hover {
-                background-color: #5e3023;
-                color: #faedcd;
+            .btn-back-home:hover {
+                background-color: #542c1a;
+                color: #ffffff;
             }
     </style>
 </head>
 <body>
+    <!-- Hiệu ứng nền trang trí -->
+    <div class="login-bg-decor">
+        <div class="bg-blob-1"></div>
+        <div class="bg-blob-2"></div>
+        <div class="bg-blob-3"></div>
+        <i class="fas fa-mug-hot floating-icon icon-1"></i>
+        <i class="fas fa-leaf floating-icon icon-2"></i>
+        <i class="fas fa-leaf floating-icon icon-3"></i>
+        <i class="fas fa-mug-hot floating-icon icon-4"></i>
+        <i class="fas fa-mug-hot floating-icon icon-5"></i>
+        <i class="fas fa-leaf floating-icon icon-6"></i>
+    </div>
+
+    <!-- Khung đăng nhập -->
     <div class="login-card">
-        <div class="text-center mb-3">
-            <i class="fa-solid fa-mug-hot brand-icon mb-2"></i>
-            <h3 class="login-title mb-1">QUẢN TRỊ HỆ THỐNG</h3>
-            <p class="text-muted small mb-0">Đăng nhập để quản lý cửa hàng Trà Sữa Dương</p>
+        <div class="text-center">
+            <div class="brand-icon">
+                <i class="fas fa-mug-hot"></i>
+            </div>
+            <h1 class="login-title">QUẢN TRỊ HỆ THỐNG</h1>
+            <p class="login-subtitle">Đăng nhập để quản lý cửa hàng Trà Sữa Dương</p>
         </div>
 
-        <div class="sample-box text-center mb-4">
-            <i class="fa-solid fa-circle-info me-1"></i> Tài khoản mẫu: <strong>admin</strong> | Mật khẩu: <strong>123456</strong>
+        <div class="sample-account-box">
+            <i class="fas fa-info-circle me-1"></i>
+            Tài khoản mẫu: <strong>admin</strong> | Mật khẩu: <strong>123456</strong>
         </div>
 
         @if (ViewBag.ThongBao != null)
         {
-            <div class="alert alert-danger rounded-4 py-2 text-center small fw-semibold">
-                <i class="fa-solid fa-triangle-exclamation me-1"></i> @ViewBag.ThongBao
+            <div class="alert alert-danger py-2 px-3 rounded-3 small text-center mb-3" role="alert">
+                <i class="fas fa-exclamation-circle me-1"></i> @ViewBag.ThongBao
+            </div>
+        }
+        else if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger py-2 px-3 rounded-3 small text-center mb-3" role="alert">
+                <i class="fas fa-exclamation-circle me-1"></i> @ViewBag.Error
             </div>
         }
 
-        <form action="@Url.Action("DangNhap", "TaiKhoan")" method="post" autocomplete="off">
+        <form action="@Url.Action("DangNhap", "TaiKhoan")" method="post">
             <div class="mb-3">
-                <label class="form-label fw-bold small" style="color: #5e3023;">Tên đăng nhập</label>
-                <div class="input-group input-group-custom">
-                    <span class="input-group-text"><i class="fa-solid fa-user"></i></span>
-                    <input type="text" name="tenDangNhap" class="form-control" placeholder="ví dụ : admin" autocomplete="off" required />
+                <label for="tenDangNhap" class="form-label">Tên đăng nhập</label>
+                <div class="custom-input-group">
+                    <span class="custom-input-icon"><i class="fas fa-user"></i></span>
+                    <input type="text" id="tenDangNhap" name="tenDangNhap" placeholder="ví dụ : admin" required />
                 </div>
             </div>
 
-            <div class="mb-4">
-                <label class="form-label fw-bold small" style="color: #5e3023;">Mật khẩu</label>
-                <div class="input-group input-group-custom">
-                    <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
-                    <input type="password" name="matKhau" class="form-control" placeholder="ví dụ : 123456" autocomplete="new-password" required />
+            <div class="mb-3">
+                <label for="matKhau" class="form-label">Mật khẩu</label>
+                <div class="custom-input-group">
+                    <span class="custom-input-icon"><i class="fas fa-lock"></i></span>
+                    <input type="password" id="matKhau" name="matKhau" placeholder="ví dụ : 123456" required />
                 </div>
             </div>
 
-            <div class="d-grid gap-2">
-                <button type="submit" class="btn btn-login">
-                    <i class="fa-solid fa-right-to-bracket me-2"></i> Đăng Nhập Ngay
-                </button>
-                <a href="@Url.Action("Index", "TraSua")" class="btn btn-home">
-                    <i class="fa-solid fa-arrow-left me-2"></i> Quay lại trang chủ
-                </a>
-            </div>
+            <button type="submit" class="btn-login-submit">
+                <i class="fas fa-sign-in-alt me-2"></i> Đăng Nhập Ngay
+            </button>
+
+            <a href="@Url.Action("Index", "TraSua")" class="btn-back-home">
+                <i class="fas fa-arrow-left me-2"></i> Quay lại trang chủ
+            </a>
         </form>
     </div>
 </body>
