@@ -116,9 +116,9 @@
             color: white;
             font-weight: bold;
             border-radius: 30px;
-            padding: 12px 30px;
+            padding: 12px 26px;
             transition: 0.3s;
-            font-size: 1.1rem;
+            font-size: 1rem;
             text-decoration: none;
             display: inline-block;
         }
@@ -128,6 +128,24 @@
                 transform: translateY(-2px);
                 box-shadow: 0 5px 15px rgba(231,111,81,0.4);
                 color: white;
+            }
+
+        .btn-history {
+            border: 2px solid #5e3023;
+            color: #5e3023;
+            background: #fffaf0;
+            font-weight: bold;
+            border-radius: 30px;
+            padding: 10px 24px;
+            transition: 0.3s;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+            .btn-history:hover {
+                background: #5e3023;
+                color: #faedcd;
             }
 
         .footer-custom {
@@ -142,7 +160,10 @@
     <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
         <div class="container d-flex justify-content-between align-items-center">
             <a class="navbar-brand text-decoration-none" href="/TraSua"><i class="fa-solid fa-mug-hot me-2 text-warning"></i>Trà Sữa Dương</a>
-            <div class="d-flex align-items-center">
+            <div class="d-flex align-items-center gap-2">
+                <a class="btn btn-warning fw-bold rounded-pill px-4 shadow-sm" href="/GioHang/LichSuHoaDon">
+                    <i class="fa-solid fa-clock-rotate-left me-1"></i> Lịch Sử Hóa Đơn
+                </a>
                 <a class="btn btn-outline-light border-2 fw-bold rounded-pill px-4 shadow-sm" href="/TraSua">
                     <i class="fa-solid fa-house me-1"></i> Trang Chủ
                 </a>
@@ -179,11 +200,12 @@
 
             <div class="receipt-total d-flex justify-content-between align-items-center mb-4">
                 <span class="fs-5 fw-bold text-uppercase" style="color: #5e3023;">Tổng tiền thanh toán:</span>
-                <span class="fs-3 fw-bold text-danger">@(ViewBag.TongTien != null ? ((int)ViewBag.TongTien).ToString("N0") : "0")đ</span>
+                <span class="fs-3 fw-bold text-danger">@(ViewBag.TongTien != null ? Convert.ToDecimal(ViewBag.TongTien).ToString("N0") : "0")đ</span>
             </div>
 
-            <div class="text-center mt-4">
+            <div class="d-flex justify-content-center flex-wrap gap-3 mt-4">
                 <a href="/TraSua" class="btn btn-home"><i class="fa-solid fa-arrow-left me-2"></i>Tiếp Tục Mua Sắm</a>
+                <a href="/GioHang/LichSuHoaDon" class="btn btn-history"><i class="fa-solid fa-receipt me-2"></i>Lịch Sử Hóa Đơn</a>
             </div>
         </div>
     </div>

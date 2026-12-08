@@ -1,9 +1,8 @@
-﻿@model WebBanTraSua.Models.TraSua
+﻿@model Web_Ban_Tra_Sua.Models.TraSua
 
 @{
     ViewBag.Title = Model.TenMon;
     Layout = null;
-
     var gioHang = Session["GioHang"] as List<WebBanTraSua.Models.CartItem>;
     int tongSoLuongGioHang = gioHang != null ? gioHang.Sum(x => x.SoLuong) : 0;
 }
@@ -22,11 +21,12 @@
             display: flex;
             flex-direction: column;
             min-height: 100vh;
+            overflow-x: hidden;
         }
 
         .navbar-custom {
             background-color: #5e3023;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            box-shadow: 0 4px 12px rgba(94, 48, 35, 0.2);
             padding: 12px 0;
         }
 
@@ -39,207 +39,222 @@
         }
 
         .detail-card {
-            background: white;
-            border-radius: 25px;
-            box-shadow: 0 15px 35px rgba(212, 163, 115, 0.2);
-            border: none;
+            background: #ffffff;
+            border-radius: 26px;
+            box-shadow: 0 15px 40px rgba(94, 48, 35, 0.12);
             overflow: hidden;
-            margin-top: 50px;
-            margin-bottom: 50px;
+            border: 1px solid rgba(212, 163, 115, 0.25);
         }
 
-        .detail-img {
-            width: 100%;
+        .product-img-wrap {
+            position: relative;
             height: 100%;
-            object-fit: cover;
-            min-height: 400px;
+            min-height: 440px;
+            overflow: hidden;
+            background-color: #faedcd;
         }
 
-        .detail-content {
-            padding: 50px;
+            .product-img-wrap img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.5s ease;
+            }
+
+        .detail-card:hover .product-img-wrap img {
+            transform: scale(1.04);
         }
 
         .badge-category {
-            background-color: #ccd5ae;
+            background-color: #faedcd;
             color: #5e3023;
-            padding: 10px 20px;
-            border-radius: 30px;
-            font-size: 1rem;
             font-weight: 700;
-            display: inline-block;
-            margin-bottom: 20px;
+            font-size: 0.9rem;
+            padding: 8px 18px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
 
-        .detail-title {
+        .product-title {
             color: #5e3023;
-            font-weight: 900;
-            font-size: 2.5rem;
-            margin-bottom: 20px;
+            font-weight: 800;
+            font-size: 2.2rem;
+            line-height: 1.25;
         }
 
-        .detail-desc {
-            color: #6c757d;
-            font-size: 1.1rem;
-            line-height: 1.8;
-            margin-bottom: 30px;
-        }
-
-        .detail-price {
+        .product-price {
             color: #e76f51;
             font-weight: 900;
-            font-size: 2rem;
-            margin-bottom: 40px;
+            font-size: 2.1rem;
         }
 
-        .btn-add {
+        .btn-add-cart {
             background: linear-gradient(135deg, #e76f51, #f4a261);
             border: none;
-            color: white;
-            font-weight: bold;
-            border-radius: 30px;
-            padding: 15px 30px;
-            transition: 0.3s;
-            font-size: 1.1rem;
+            color: #ffffff;
+            font-weight: 700;
+            padding: 12px 26px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 18px rgba(231, 111, 81, 0.35);
         }
 
-            .btn-add:hover {
-                opacity: 0.9;
+            .btn-add-cart:hover {
                 transform: translateY(-2px);
-                box-shadow: 0 5px 15px rgba(231,111,81,0.4);
-                color: white;
+                box-shadow: 0 8px 22px rgba(231, 111, 81, 0.5);
+                color: #ffffff;
             }
 
-        .btn-cart {
-            background: transparent;
+        .btn-view-cart {
             border: 2px solid #5e3023;
             color: #5e3023;
-            font-weight: bold;
-            border-radius: 30px;
-            padding: 13px 30px;
-            transition: 0.3s;
-            font-size: 1.1rem;
+            background-color: #fffaf0;
+            font-weight: 700;
+            padding: 11px 24px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
         }
 
-            .btn-cart:hover {
-                background: #5e3023;
-                color: white;
+            .btn-view-cart:hover {
+                background-color: #5e3023;
+                color: #faedcd;
+                transform: translateY(-2px);
+            }
+
+        .btn-back-menu {
+            background-color: #e9ecef;
+            color: #495057;
+            border: none;
+            font-weight: 700;
+            padding: 12px 24px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+            .btn-back-menu:hover {
+                background-color: #dee2e6;
+                color: #212529;
+                transform: translateY(-2px);
             }
 
         .footer-custom {
             background-color: #5e3023;
             color: #faedcd;
-            padding: 40px 0 20px;
+            padding: 35px 0 20px;
             margin-top: auto;
-        }
-
-        .cart-wrapper {
-            position: relative;
-            display: inline-block;
-        }
-
-        #cart-badge {
-            position: absolute;
-            top: -5px;
-            right: -10px;
-            background-color: #e76f51;
-            color: white;
-            border-radius: 50%;
-            padding: 4px 8px;
-            font-size: 0.75rem;
-            font-weight: bold;
-            border: 2px solid #fff;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
         }
     </style>
 </head>
 <body>
     <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
-        <div class="container d-flex justify-content-between align-items-center">
-            <a class="navbar-brand text-decoration-none" href="/TraSua"><i class="fa-solid fa-mug-hot me-2 text-warning"></i>Trà Sữa Dương</a>
-            <div class="d-flex align-items-center">
-                <a class="btn btn-outline-light border-2 fw-bold rounded-pill me-3 px-4 shadow-sm" href="/TraSua">
+        <div class="container">
+            <a class="navbar-brand" href="/TraSua">
+                <i class="fa-solid fa-mug-hot me-2 text-warning"></i>Trà Sữa Dương
+            </a>
+            <div class="d-flex align-items-center gap-3">
+                <a class="btn btn-outline-light border-2 fw-bold rounded-pill px-4" href="/TraSua">
                     <i class="fa-solid fa-house me-1"></i> Trang Chủ
                 </a>
-                <div class="cart-wrapper me-3">
-                    <a class="btn btn-warning fw-bold rounded-pill px-4 shadow-sm text-dark" href="/GioHang">
-                        <i class="fa-solid fa-cart-shopping me-1"></i> Giỏ Hàng
-                    </a>
-                    <span id="cart-badge" style="display: @(tongSoLuongGioHang > 0 ? "block" : "none")">@tongSoLuongGioHang</span>
-                </div>
+                <a class="btn btn-warning fw-bold rounded-pill px-4 position-relative" href="/GioHang">
+                    <i class="fa-solid fa-basket-shopping me-1"></i> Giỏ Hàng
+                    <span id="cart-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        @tongSoLuongGioHang
+                    </span>
+                </a>
             </div>
         </div>
     </nav>
 
-    <div class="container">
-        <div class="card detail-card">
-            <div class="row g-0">
-                <div class="col-md-5">
-                    <img src="@Model.HinhAnh" alt="@Model.TenMon" class="detail-img">
+    <div class="container my-auto py-5">
+        <div class="detail-card">
+            <div class="row g-0 align-items-stretch">
+                <div class="col-lg-5">
+                    <div class="product-img-wrap">
+                        <img src="@Model.HinhAnh" alt="@Model.TenMon">
+                    </div>
                 </div>
-                <div class="col-md-7 d-flex align-items-center">
-                    <div class="detail-content w-100">
-                        <span class="badge-category"><i class="fa-solid fa-leaf me-2"></i>@Model.DanhMuc</span>
-                        <h1 class="detail-title">@Model.TenMon</h1>
-                        <p class="detail-desc">@Model.MoTa</p>
-                        <div class="detail-price">@Model.Gia.ToString("N0")đ</div>
+                <div class="col-lg-7 p-4 p-md-5 d-flex flex-column justify-content-center">
+                    <div class="mb-3">
+                        <span class="badge-category">
+                            <i class="fa-solid fa-leaf text-success"></i> @Model.DanhMuc
+                        </span>
+                    </div>
 
-                        <div class="d-flex gap-3 mt-4">
-                            <button onclick="themVaoGioNgay(@Model.Id)" class="btn btn-add flex-grow-1"><i class="fa-solid fa-cart-plus me-2"></i>Cho vào giỏ hàng</button>
-                            <a href="/GioHang" class="btn btn-cart"><i class="fa-solid fa-eye me-2"></i>Xem giỏ hàng</a>
-                        </div>
+                    <h1 class="product-title mb-3">@Model.TenMon</h1>
+
+                    <p class="text-muted mb-4" style="font-size: 1.08rem; line-height: 1.7;">
+                        @Model.MoTa
+                    </p>
+
+                    <div class="p-3 rounded-4 mb-4" style="background-color: #fffaf0; border: 1px dashed #d4a373;">
+                        <span class="text-muted small d-block mb-1">Giá bán niêm yết</span>
+                        <span class="product-price">@String.Format("{0:N0}đ", Model.Gia)</span>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-3">
+                        <button type="button" class="btn btn-add-cart" onclick="themVaoGioChiTiet(@Model.Id)">
+                            <i class="fa-solid fa-cart-plus me-2"></i> Cho vào giỏ hàng
+                        </button>
+
+                        <a href="@Url.Action("Index", "GioHang")" class="btn btn-view-cart">
+                            <i class="fa-solid fa-eye me-2"></i> Xem giỏ hàng
+                        </a>
+
+                        <a href="@Url.Action("Index", "TraSua")" class="btn btn-back-menu">
+                            <i class="fa-solid fa-arrow-left me-2"></i> Quay lại thực đơn
+                        </a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <footer class="footer-custom">
-        <div class="container text-center">
-            <h4 class="fw-bold mb-3"><i class="fa-solid fa-mug-hot me-2"></i>Trà Sữa Dương</h4>
-            <p class="mb-1">Hệ thống đồ uống thiết kế với kiến trúc MVC</p>
-            <p class="small text-white-50">© 2026 - Bản quyền thuộc về sinh viên thực hiện đồ án</p>
-        </div>
-    </footer>
-
-    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 9999;">
-        <div id="cartToast" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="liveToast" class="toast align-items-center text-bg-success border-0 rounded-4 shadow" role="alert">
             <div class="d-flex">
-                <div class="toast-body fw-bold" id="toastMessage">Đã thêm vào giỏ hàng!</div>
-                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                <div class="toast-body fw-semibold" id="toastMessage">
+                    Đã thêm vào giỏ hàng!
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
             </div>
         </div>
     </div>
 
+    <footer class="footer-custom">
+        <div class="container text-center">
+            <h5 class="fw-bold mb-2"><i class="fa-solid fa-mug-hot me-2"></i>Trà Sữa Dương</h5>
+            <p class="small text-white-50 mb-0">© 2026 - Hệ thống đồ uống thiết kế với kiến trúc ASP.NET MVC</p>
+        </div>
+    </footer>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        function themVaoGioNgay(idSanPham) {
-            fetch('/GioHang/ThemVaoGioAjax', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                body: 'id=' + idSanPham
-            })
-            .then(response => response.json())
-            .then(data => {
-                var toastEl = document.getElementById('cartToast');
-                var toastMessage = document.getElementById('toastMessage');
-                var toast = new bootstrap.Toast(toastEl);
-
-                if (data.success) {
-                    var badge = document.getElementById('cart-badge');
-                    badge.innerText = data.tongSoLuong;
-                    badge.style.display = 'block';
-                    toastEl.classList.remove('bg-danger');
-                    toastEl.classList.add('bg-success');
-                    toastMessage.innerText = "Đã thêm món vào giỏ hàng!";
-                } else {
-                    toastEl.classList.remove('bg-success');
-                    toastEl.classList.add('bg-danger');
-                    toastMessage.innerText = data.message;
+                function themVaoGioChiTiet(idSanPham) {
+                    fetch('/GioHang/ThemVaoGioAjax', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: 'id=' + idSanPham
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        const toastEl = document.getElementById('liveToast');
+                        const toastMsg = document.getElementById('toastMessage');
+                        if (data.success) {
+                            document.getElementById('cart-badge').innerText = data.tongSoLuong;
+                            toastEl.classList.remove('text-bg-danger');
+                            toastEl.classList.add('text-bg-success');
+                            toastMsg.innerText = data.message;
+                        } else {
+                            toastEl.classList.remove('text-bg-success');
+                            toastEl.classList.add('text-bg-danger');
+                            toastMsg.innerText = data.message;
+                        }
+                        const toast = new bootstrap.Toast(toastEl);
+                        toast.show();
+                    });
                 }
-                toast.show();
-            })
-            .catch(error => console.error('Lỗi:', error));
-        }
     </script>
 </body>
 </html>

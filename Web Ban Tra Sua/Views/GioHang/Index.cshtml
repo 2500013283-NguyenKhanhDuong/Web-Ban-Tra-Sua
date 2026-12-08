@@ -64,6 +64,39 @@
             padding: 15px;
         }
 
+        .qty-control {
+            display: inline-flex;
+            align-items: center;
+            background: #fffaf0;
+            border: 1.5px solid #e76f51;
+            border-radius: 30px;
+            padding: 4px 8px;
+        }
+
+        .btn-qty {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #e76f51, #f4a261);
+            color: #ffffff;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+            .btn-qty:hover {
+                opacity: 0.9;
+                transform: scale(1.06);
+            }
+
+        .btn-qty-minus {
+            background: #e9ecef;
+            color: #5e3023;
+        }
+
         .btn-checkout {
             background: linear-gradient(135deg, #e76f51, #f4a261);
             border: none;
@@ -105,8 +138,11 @@
     <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
         <div class="container">
             <a class="navbar-brand" href="/TraSua"><i class="fa-solid fa-mug-hot me-2 text-warning"></i>Trà Sữa Dương</a>
-            <div class="d-flex align-items-center">
-                <a class="btn btn-outline-light border-2 fw-bold rounded-pill me-3 px-4" href="/TraSua">
+            <div class="d-flex align-items-center gap-2">
+                <a class="btn btn-outline-warning border-2 fw-bold rounded-pill px-4" href="/GioHang/LichSuHoaDon">
+                    <i class="fa-solid fa-receipt me-1"></i> Hóa Đơn
+                </a>
+                <a class="btn btn-outline-light border-2 fw-bold rounded-pill px-4" href="/TraSua">
                     <i class="fa-solid fa-house me-1"></i> Trang Chủ
                 </a>
             </div>
@@ -148,7 +184,17 @@
                                     </div>
                                 </td>
                                 <td class="text-danger fw-bold align-middle">@item.DonGia.ToString("N0")đ</td>
-                                <td class="align-middle"><span class="badge bg-secondary px-3 py-2 fs-6 rounded-pill">@item.SoLuong</span></td>
+                                <td class="align-middle">
+                                    <div class="qty-control">
+                                        <button type="button" class="btn-qty btn-qty-minus" onclick="giamSoLuongGioHang(@item.SanPhamId)">
+                                            <i class="fa-solid fa-minus"></i>
+                                        </button>
+                                        <span class="fw-bold mx-3 fs-6" style="color: #5e3023; min-width: 20px;">@item.SoLuong</span>
+                                        <button type="button" class="btn-qty" onclick="tangSoLuongGioHang(@item.SanPhamId)">
+                                            <i class="fa-solid fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </td>
                                 <td class="text-danger fw-bold fs-5 align-middle">@item.ThanhTien.ToString("N0")đ</td>
                                 <td class="align-middle">
                                     <button type="button" class="btn-remove" onclick="xoaHoanToan(@item.SanPhamId)" title="Gỡ bỏ sản phẩm">
@@ -160,10 +206,10 @@
                     </tbody>
                 </table>
             </div>
-            <div class="d-flex justify-content-between align-items-center mt-5 pt-4 border-top border-2">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-5 pt-4 border-top border-2">
                 <h3 class="fw-bold mb-0" style="color: #5e3023;">Tổng tiền giỏ hàng: <span class="text-danger fs-2 ms-2">@ViewBag.TongTien.ToString("N0")đ</span></h3>
                 <div>
-                    <a href="/TraSua" class="btn btn-outline-dark fw-bold rounded-pill px-4 py-2 me-3"><i class="fa-solid fa-arrow-rotate-left me-2"></i>Tiếp tục mua</a>
+                    <a href="/TraSua" class="btn btn-outline-dark fw-bold rounded-pill px-4 py-2 me-2"><i class="fa-solid fa-arrow-rotate-left me-2"></i>Tiếp tục mua</a>
                     <a href="/GioHang/ThanhToan" class="btn btn-checkout px-5"><i class="fa-solid fa-credit-card me-2"></i>Thanh Toán Ngay</a>
                 </div>
             </div>
@@ -179,17 +225,51 @@
     </footer>
 
     <script>
-        function xoaHoanToan(idSanPham) {
-            if(confirm("Bạn có chắc chắn muốn gỡ bỏ sản phẩm này khỏi giỏ hàng?")) {
-                fetch('/GioHang/XoaKhoiGioAjax', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: 'id=' + idSanPham
-                }).then(response => response.json()).then(data => {
-                    if (data.success) { window.location.reload(); }
-                });
-            }
-        }
+                function tangSoLuongGioHang(idSanPham) {
+                    fetch('/GioHang/ThemVaoGioAjax', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: 'id=' + idSanPham
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            window.location.reload();
+                        } else {
+                            alert(data.message);
+                        }
+                    });
+                }
+
+                function giamSoLuongGioHang(idSanPham) {
+                    fetch('/GioHang/TruKhoiGioAjax', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: 'id=' + idSanPham
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            window.location.reload();
+                        }
+                    });
+                }
+
+                function xoaHoanToan(idSanPham) {
+                    if (confirm("Bạn có chắc chắn muốn gỡ bỏ sản phẩm này khỏi giỏ hàng?")) {
+                        fetch('/GioHang/XoaKhoiGioAjax', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                            body: 'id=' + idSanPham
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                window.location.reload();
+                            }
+                        });
+                    }
+                }
     </script>
 </body>
 </html>

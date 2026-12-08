@@ -1,6 +1,8 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using Web_Ban_Tra_Sua.Models;
 using WebBanTraSua.Models;
 
 namespace WebBanTraSua.Controllers
@@ -101,9 +103,33 @@ namespace WebBanTraSua.Controllers
         public ActionResult DatHang(string HoTen, string SoDienThoai, string DiaChi)
         {
             List<CartItem> lstGioHang = LayGioHang();
-            TempData["DonHang"] = new List<CartItem>(lstGioHang);
+            if (lstGioHang.Count == 0) return RedirectToAction("Index", "TraSua");
+
+            decimal tongTien = lstGioHang.Sum(s => s.ThanhTien);
+            var chiTietDon = new List<CartItem>(lstGioHang);
+
+            List<HoaDonModel> lichSu = Session["LichSuHoaDon"] as List<HoaDonModel>;
+            if (lichSu == null)
+            {
+                lichSu = new List<HoaDonModel>();
+            }
+
+            lichSu.Insert(0, new HoaDonModel
+            {
+                MaHoaDon = "HD" + DateTime.Now.ToString("HHmmss"),
+                HoTen = HoTen,
+                SoDienThoai = SoDienThoai,
+                DiaChi = DiaChi,
+                NgayDat = DateTime.Now,
+                TongTien = tongTien,
+                ChiTiet = chiTietDon
+            });
+
+            Session["LichSuHoaDon"] = lichSu;
+
+            TempData["DonHang"] = chiTietDon;
             TempData["HoTen"] = HoTen;
-            TempData["TongTien"] = lstGioHang.Sum(s => s.ThanhTien);
+            TempData["TongTien"] = tongTien;
 
             Session["GioHang"] = null;
             return RedirectToAction("XacNhan");
@@ -117,6 +143,16 @@ namespace WebBanTraSua.Controllers
             ViewBag.TongTien = TempData["TongTien"];
             var donHang = TempData["DonHang"] as List<CartItem>;
             return View(donHang);
+        }
+
+        public ActionResult LichSuHoaDon()
+        {
+            List<HoaDonModel> lichSu = Session["LichSuHoaDon"] as List<HoaDonModel>;
+            if (lichSu == null)
+            {
+                lichSu = new List<HoaDonModel>();
+            }
+            return View(lichSu);
         }
     }
 }
